@@ -1,0 +1,29 @@
+# Staging Environment - GitSync Configuration
+# このファイルをコピーして terraform.tfvars を作成してください。
+# cp terraform.tfvars.example terraform.tfvars
+
+gitsync_enabled = true
+
+region             = "ap-northeast-1"
+host_name          = "GitLabSelfManagedHost"
+provider_endpoint  = "https://your-gitlab.example.com/"
+host_provider_type = "GitLabSelfManaged"
+connection_name    = "GitLab-GitSync-Connection"
+
+# VPC経由モード（GitLabがプライベートネットワーク/VPN配下にある場合は true）
+enable_vpc_config = false
+
+# VPC/Subnet は Name タグから自動取得
+# enable_vpc_config = false の場合は参照されない
+vpc_name           = "your-vpn-vpc-name"
+subnet_name_prefix = "your-vpn-private-subnet-prefix"
+
+# セキュリティグループの egress 先（自宅ネットワーク CIDR）
+home_cidr_blocks = ["10.0.0.0/24"]
+
+# IAM roles for CloudFormation GitSync
+iam_gitsync_enabled = true
+gitsync_role_name   = "CloudFormationGitSyncRole"
+cfn_role_name       = "CloudFormationDeploymentRole"
+# CFn デプロイロールにアタッチするポリシー ARN（デプロイ対象スタックに応じて追加）
+cfn_deployment_policy_arns = ["arn:aws:iam::aws:policy/AdministratorAccess"]
